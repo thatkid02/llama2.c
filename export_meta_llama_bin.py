@@ -96,7 +96,7 @@ def load_and_export(model_path, output_path):
         print(params)
 
     model_paths = sorted(list(Path(model_path).glob('consolidated.*.pth')))
-    models = [torch.load(p, map_location='cpu') for p in model_paths]
+    models = [torch.load(p, map_location='cpu', weights_only=True) for p in model_paths]
     state_dict = concat_weights(models)
     del models
     export(params, state_dict, output_path)

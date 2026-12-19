@@ -31,7 +31,7 @@ def test_argmax_inference():
     # run PyTorch version
     device = "cuda" if torch.cuda.is_available() else "cpu"
     ckpt_path = os.path.join(test_ckpt_dir, "ckpt.pt")
-    checkpoint = torch.load(ckpt_path, map_location=device)
+    checkpoint = torch.load(ckpt_path, map_location=device, weights_only=True)
     gptconf = ModelArgs(**checkpoint['model_args'])
     model = Transformer(gptconf)
     state_dict = checkpoint['model']
