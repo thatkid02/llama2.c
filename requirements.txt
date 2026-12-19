@@ -3,6 +3,6 @@ pytest==9.0.3
 requests==2.33.0
 sentencepiece==0.2.1
 tiktoken==0.14.0
-torch==2.10.0
+torch==2.16.0
 tqdm==4.66.3
 wandb==0.32.0
